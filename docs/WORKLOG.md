@@ -84,6 +84,16 @@ Upgrading LMS wasn't an option, so we built a separate plugin that needs neither
   upstream; if it isn't adopted, or for servers that can't run yt-dlp/ffmpeg, Mixcloud Direct
   is the alternative and will be submitted to the official plugin list.
 
+### 2026-11-30
+
+- **v0.3.3**: shows with accented names (percent-encoded UTF-8 slugs, e.g. "Arvo Pärt") failed the
+  GraphQL lookup and never started. Fixed by PR #2 from denieuwevorst (reported on the YouTube
+  Direct repo by mistake, closed there). Reproduced on 9.0.0, verified play + seek on the PR branch.
+- **Submitted to the official plugin list**:
+  [LMS-Community/lms-plugin-repository#103](https://github.com/LMS-Community/lms-plugin-repository/pull/103)
+  (adds our `repo.xml` to `include.json`). PR #51 had sat three weeks after "could be merged";
+  posted a heads-up there that Mixcloud Direct is going on the list and #51 is still worth merging.
+
 ## Decisions and why
 
 - **Read-only, no OAuth.** It avoids the LMS < 9.2 login bug entirely, and matches the upstream
@@ -105,8 +115,7 @@ Upgrading LMS wasn't an option, so we built a separate plugin that needs neither
   keeps the access token in prefs and only exchanges the code when there's none (or it's rejected).
   `installs.sh` shows when a release includes the fix. The owner's server has the 0.13.0.51 test
   build and switches automatically to any official release above it (0.14+).
-- **Official plugin list**: after a week or two of outside feedback, submit `repo.xml` via a PR to
-  [LMS-Community/lms-plugin-repository](https://github.com/LMS-Community/lms-plugin-repository).
+- **Official plugin list**: submitted as lms-plugin-repository#103 (2026-11-30); waiting for review.
   Expect questions about why not upstream (answer: PR #51, plus servers without yt-dlp/ffmpeg)
   and stream-url decoding (streams for listening only, as yt-dlp does).
 - **Not done / ideas:**
