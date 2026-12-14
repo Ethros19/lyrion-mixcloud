@@ -7,6 +7,7 @@ use base qw(Slim::Plugin::OPMLBased);
 use Time::HiRes;
 use URI::Escape qw(uri_escape_utf8);
 
+use Slim::Utils::Favorites;
 use Slim::Utils::Log;
 use Slim::Utils::Prefs;
 use Slim::Utils::Strings qw(cstring);
@@ -39,6 +40,10 @@ sub initPlugin {
 	Slim::Player::ProtocolHandlers->registerURLHandler(
 		qr{^mcdirect://followed$}, __PACKAGE__
 	);
+
+	# Clients that ignore favorites_type (LyrionJS) save the feed as audio,
+	# which plays instead of browsing; keep it a link however it was saved.
+	Slim::Control::Request::subscribe(\&_fixFeedFavourites, [['favorites'], ['changed']]);
 
 	if (main::WEBUI) {
 		require Plugins::MixcloudDirect::Settings;
@@ -458,6 +463,33 @@ sub followedMenu {
 
 use constant FEED_PER_USER => 10;
 use constant FEED_MAX      => 100;
+
+sub postinitPlugin {
+	_fixFeedFavourites();
+}
+
+sub _fixFeedFavourites {
+	my $favs = Slim::Utils::Favorites->new or return;
+	my $changed = 0;
+
+	my $walk;
+	$walk = sub {
+		for my $entry (@{ shift || [] }) {
+			$walk->($entry->{outline}) if $entry->{outline};
+			next unless ($entry->{URL} || $entry->{url} || '') eq FOLLOWED_FEED_URL;
+			next if ($entry->{type} || '') eq 'link';
+			$entry->{type} = 'link';
+			$changed++;
+		}
+	};
+	$walk->($favs->toplevel);
+	undef $walk;
+
+	if ($changed && $favs->can('save')) {
+		main::INFOLOG && $log->info("Made $changed followed-feed favourite(s) browsable");
+		$favs->save;
+	}
+}
 
 # Formats::XML uses this handler to reopen the favourite as a browsable feed.
 sub explodePlaylist {

@@ -39,6 +39,18 @@ BEGIN {
 		return $protocols{($url =~ /^([^:]+):/)[0]};
 	}
 
+	package Slim::Control::Request;
+	our @subscribed;
+	sub subscribe { push @subscribed, [$_[0], $_[1]] }
+	$INC{'Slim/Control/Request.pm'} = __FILE__;
+
+	package Slim::Utils::Favorites;
+	our ($toplevel, $saves) = ([], 0);
+	sub new { bless {}, __PACKAGE__ }
+	sub toplevel { $toplevel }
+	sub save { $saves++ }
+	$INC{'Slim/Utils/Favorites.pm'} = __FILE__;
+
 	package Plugins::MixcloudDirect::API;
 	our (%uploads, %lives, @requests);
 	sub getLives { $_[2]->(\%lives) }
@@ -121,5 +133,22 @@ $Slim::Utils::Prefs::values{follows} = {};
 @Plugins::MixcloudDirect::API::requests = ();
 is(reopen()->{items}[0]{name}, 'PLUGIN_MIXCLOUDDIRECT_EMPTY', 'unfollowing everyone produces the existing empty feed');
 is(scalar @Plugins::MixcloudDirect::API::requests, 0, 'empty follows do not fetch stale users');
+
+# Clients that ignore favorites_type (LyrionJS) save the feed as audio; the
+# plugin turns it back into a browsable link, at startup and on every change.
+my ($event) = grep { $_->[1][0][0] eq 'favorites' } @Slim::Control::Request::subscribed;
+ok($event, 'listens for favourites changes');
+$Slim::Utils::Favorites::toplevel = [
+	{ text => 'Feed', URL => 'mcdirect://followed', type => 'audio' },
+	{ text => 'A show', URL => 'mcdirect://bob/newest', type => 'audio' },
+	{ text => 'Folder', outline => [ { text => 'Feed', URL => 'mcdirect://followed' } ] },
+];
+$event->[0]->();
+is($Slim::Utils::Favorites::toplevel->[0]{type}, 'link', 'feed saved as audio becomes a link');
+is($Slim::Utils::Favorites::toplevel->[2]{outline}[0]{type}, 'link', 'also inside favourite folders');
+is($Slim::Utils::Favorites::toplevel->[1]{type}, 'audio', 'shows stay playable');
+is($Slim::Utils::Favorites::saves, 1, 'saved once');
+$plugin->postinitPlugin;
+is($Slim::Utils::Favorites::saves, 1, 'nothing to fix, nothing saved (no change loop)');
 
 done_testing;
