@@ -57,6 +57,10 @@ check("REST paging.next present", "next" in data.get("paging", {}))
 headers, body = get("https://api.mixcloud.com/dholbach/favorites/?limit=2")
 check("REST user favourites public", len(json.loads(body).get("data", [])) == 2)
 
+# Plugin.pm CATEGORIES hard-codes tag slugs (Mixcloud retired /categories/)
+_, body = get("https://api.mixcloud.com/discover/interview/latest/?limit=2")
+check("REST category tags still resolve", len(json.loads(body).get("data", [])) == 2)
+
 # GraphQL
 query = """{ cloudcastLookup(lookup: {username: "dholbach", slug: "cryptkeeper"}) {
   name audioLength restrictedReason streamInfo { url hlsUrl }

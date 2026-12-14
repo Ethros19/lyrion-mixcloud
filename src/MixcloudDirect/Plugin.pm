@@ -616,20 +616,33 @@ sub discover {
 	] });
 }
 
+# Mixcloud retired /categories/ (404 since Dec 2026), but every tag still
+# works under /discover/<slug>/, so the old category list lives here.
+use constant CATEGORIES => {
+	music => [
+		[ambient => 'Ambient'], [bass => 'Bass'], [beats => 'Beats'], [chillout => 'Chillout'],
+		[classical => 'Classical'], ['deep-house' => 'Deep House'], ['drum-and-bass' => 'Drum & Bass'],
+		[dub => 'Dub'], [dubstep => 'Dubstep'], [edm => 'EDM'], [electronica => 'Electronica'],
+		[funk => 'Funk'], [garage => 'Garage'], ['hip-hop' => 'Hip Hop'], [house => 'House'],
+		[indie => 'Indie'], [jazz => 'Jazz'], [pop => 'Pop'], [rap => 'Rap'], [reggae => 'Reggae'],
+		[rnb => 'R&B'], [rock => 'Rock'], [soul => 'Soul'], ['tech-house' => 'Tech House'],
+		[techno => 'Techno'], [trance => 'Trance'], [trap => 'Trap'], [world => 'World'],
+	],
+	talk => [
+		[business => 'Business'], [comedy => 'Comedy'], [education => 'Education'],
+		[interview => 'Interview'], [lifestyle => 'Lifestyle'], [news => 'News'],
+		[politics => 'Politics'], [science => 'Science'], [sport => 'Sport'],
+		[talk => 'Talk'], [technology => 'Technology'],
+	],
+};
+
 sub categories {
 	my ($client, $cb, $args, $pass) = @_;
 
-	Plugins::MixcloudDirect::API->get('/categories/', sub {
-		my $data = shift;
-		return _error($client, $cb) unless $data && $data->{data};
-
-		my @items = map { _tagItem($client, $_) }
-		            grep { ($_->{format} || 'music') eq $pass->{format} }
-		            @{ $data->{data} };
-
-		return _empty($client, $cb) unless @items;
-		$cb->({ items => \@items });
-	}, 86400);
+	$cb->({ items => [
+		map { _tagItem($client, { key => "/discover/$_->[0]/", name => $_->[1] }) }
+		@{ CATEGORIES->{ $pass->{format} } || [] }
+	] });
 }
 
 # Paste a mixcloud.com link: a show plays, a profile opens
