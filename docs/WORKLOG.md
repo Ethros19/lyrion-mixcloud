@@ -94,6 +94,15 @@ Upgrading LMS wasn't an option, so we built a separate plugin that needs neither
   (adds our `repo.xml` to `include.json`). PR #51 had sat three weeks after "could be merged";
   posted a heads-up there that Mixcloud Direct is going on the list and #51 is still worth merging.
 
+### 2026-12-14
+
+- **v0.3.4**: Music/Talk Categories showed "Couldn't reach Mixcloud": Mixcloud retired
+  `/categories/` (404 `ResourceDeprecatedException`). `/discover/<tag>/` still works for any tag,
+  so the former category list (28 music, 11 talk, each checked to have shows) is now `CATEGORIES`
+  in Plugin.pm. smoke.py checks a category tag resolves. Reported by the owner; verified on 9.0.0.
+- Official Mixcloud plugin 0.14 (danielvijge's OAuth rework, #52, which closed our #51) still
+  doesn't play on the owner's 9.0 server. Not yet diagnosed: needs the server log of a failed play.
+
 ## Decisions and why
 
 - **Read-only, no OAuth.** It avoids the LMS < 9.2 login bug entirely, and matches the upstream
@@ -111,10 +120,7 @@ Upgrading LMS wasn't an option, so we built a separate plugin that needs neither
 
 ## Open threads
 
-- **PR #51**: waiting for danielvijge. If he wants the single-use-code fix, add a commit that
-  keeps the access token in prefs and only exchanges the code when there's none (or it's rejected).
-  `installs.sh` shows when a release includes the fix. The owner's server has the 0.13.0.51 test
-  build and switches automatically to any official release above it (0.14+).
+- **Official plugin 0.14**: #51 closed, superseded by his #52 (OAuth rework). Still fails on the owner's 9.0 server; get the log of a failed play before reporting.
 - **Official plugin list**: submitted as lms-plugin-repository#103 (2026-11-30); waiting for review.
   Expect questions about why not upstream (answer: PR #51, plus servers without yt-dlp/ffmpeg)
   and stream-url decoding (streams for listening only, as yt-dlp does).
