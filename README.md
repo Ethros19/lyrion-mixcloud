@@ -36,13 +36,14 @@ isn't sent to Mixcloud and doesn't appear in the Mixcloud app.
   follow, from your public profile. Enter your username once, in the menu or in settings.
 - **Followed**: tap **Follow in Lyrion** on any DJ or station page, then open
   **New from People You Follow** for their latest uploads, newest first. Unfollow sits at the
-  bottom of their page. To pin the feed in Lyrion's **Favourites**, open the menu for the
-  **New from People You Follow** row (in Material Skin, **⋮ → More → Save to
-  Favourites**). Save the feed row, not a show inside it. Opening the favourite uses your
-  current **Follow in Lyrion** list, even after a server restart; it isn't a snapshot.
-  Uploads are cached for up to 15 minutes. This favourite is a browsable feed, not a
-  Mixcloud account favourite. The feed's menu also offers Play/Add for its current
-  shows; tapping the row itself still opens the feed.
+  bottom of their page. To keep **New from People You Follow** one tap away, add it to
+  Lyrion's **Favourites** from the row's menu (⋮ or right-click → **Add to favorites**, in
+  Material Skin and LyrionJS alike). The favourite always opens the feed for your current
+  follows, even after a server restart; it isn't a snapshot (uploads are cached for up to
+  15 minutes). It's a Lyrion favourite, not a Mixcloud one. The menu also offers Play/Add for
+  the feed's current shows; tapping the row still opens it. Material's **Pin to home screen**
+  on this row makes a play-only tile (Material treats playable rows like radio stations), so
+  use Favourites to browse it.
 - **Live streams**: when a DJ or station is broadcasting on Mixcloud Live, a **Live now** entry
   appears on their page and at the top of **Followed**, and pasted `mixcloud.com/live/…` links
   play. Audio only, 320 kbps AAC, played like a radio station (no seeking). Live streams work

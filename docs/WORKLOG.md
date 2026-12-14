@@ -100,10 +100,12 @@ Upgrading LMS wasn't an option, so we built a separate plugin that needs neither
   `/categories/` (404 `ResourceDeprecatedException`). `/discover/<tag>/` still works for any tag,
   so the former category list (28 music, 11 talk, each checked to have shows) is now `CATEGORIES`
   in Plugin.pm. smoke.py checks a category tag resolves. Reported by the owner; verified on 9.0.0.
-- Official Mixcloud plugin 0.14 (danielvijge's OAuth rework, #52, which closed our #51) still
-  doesn't play on the owner's 9.0 server. Not yet diagnosed: needs the server log of a failed play.
-
-## Decisions and why
+- Official Mixcloud plugin 0.14 (danielvijge's OAuth rework #52, which closed our #51): login works
+  on 9.0, but plays failed because its Linux zip ships yt-dlp as a Python script and the owner's
+  server has Python 3.7 (yt-dlp needs ≥3.10). Fixed on the owner's server via its settings:
+  Helper application → custom, `/var/lib/squeezeboxserver/cache/YouTubeDirect/yt-dlp_linux`
+  (the standalone build YouTube Direct installs and keeps updated). Its categories also call the
+  retired `/categories/` (two 404s in the log).
 
 - **Read-only, no OAuth.** It avoids the LMS < 9.2 login bug entirely, and matches the upstream
   maintainer's own direction: he removed follow/favourite because "those actions should be done
@@ -120,7 +122,10 @@ Upgrading LMS wasn't an option, so we built a separate plugin that needs neither
 
 ## Open threads
 
-- **Official plugin 0.14**: #51 closed, superseded by his #52 (OAuth rework). Still fails on the owner's 9.0 server; get the log of a failed play before reporting.
+- **Official plugin 0.14**: plays on the owner's server only via the custom helper path to YouTube
+  Direct's `yt-dlp_linux`; it breaks if YouTube Direct is removed. Reported 2026-12-14: categories
+  404 as danielvijge/lms_mixcloud#53; standalone yt-dlp builds suggested on #36 (per-arch).
+  `installs.sh` watches both.
 - **Official plugin list**: submitted as lms-plugin-repository#103 (2026-11-30); waiting for review.
   Expect questions about why not upstream (answer: PR #51, plus servers without yt-dlp/ffmpeg)
   and stream-url decoding (streams for listening only, as yt-dlp does).
