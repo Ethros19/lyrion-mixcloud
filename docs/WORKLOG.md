@@ -106,6 +106,19 @@ Upgrading LMS wasn't an option, so we built a separate plugin that needs neither
   Helper application → custom, `/var/lib/squeezeboxserver/cache/YouTubeDirect/yt-dlp_linux`
   (the standalone build YouTube Direct installs and keeps updated). Its categories also call the
   retired `/categories/` (two 404s in the log).
+- **v0.3.5, followed feed as a favourite** (denieuwevorst's fork PR, cherry-picked with his
+  authorship): "New from People You Follow" is a `playlist` row at `mcdirect://followed` with
+  `favorites_type: link`, resolved by an exact URL handler, so the favourite browses the live
+  feed. Verified on 9.0.0 in Material 6.4.14 and LyrionJS, and from the released zip on a clean
+  server (follow → favourite → restart → opens and plays). He asked to "pin it to the start
+  screen"; Material's home pin is play-only for such rows (see CLAUDE.md).
+- **v0.3.6**: on the owner's server the feed favourite played instead of opening, in both
+  LyrionJS and Material: it was saved from LyrionJS, which sends no type, so LMS stored it as
+  `audio`. The plugin now rewrites any `mcdirect://followed` favourite to `link` at startup and
+  whenever favourites change. Verified on 9.0.0: LyrionJS ⋮ → Add to favourites ends up `link`;
+  the favourite opens the feed in both LyrionJS and Material.
+
+## Decisions and why
 
 - **Read-only, no OAuth.** It avoids the LMS < 9.2 login bug entirely, and matches the upstream
   maintainer's own direction: he removed follow/favourite because "those actions should be done
