@@ -5,10 +5,10 @@ PLUGIN_MIXCLOUDDIRECT_MENU
 	EN	Mixcloud Direct
 
 PLUGIN_MIXCLOUDDIRECT_DESC
-	EN	Mixcloud for Lyrion servers that can't run the official plugin. Built for Lyrion 9.0 servers that can't be upgraded, and tested on 8.5, 9.0, 9.1 and 9.2; no helper application needed. Shows and Mixcloud Live streams. Read-only: browse, search and play, and see your public profile by username. Manage your Mixcloud account on mixcloud.com.
+	EN	Mixcloud with no login and no helper application (no yt-dlp or Python). Built for a Lyrion 9.0 server that can't be upgraded, and tested on 8.5, 9.0, 9.1 and 9.2. Shows and Mixcloud Live streams. Read-only: browse, search and play, and see your public profile by username. Manage your Mixcloud account on mixcloud.com.
 
 PLUGIN_MIXCLOUDDIRECT_ABOUT
-	EN	Built for Lyrion servers that can't be upgraded to 9.2, where the official Mixcloud plugin can neither log in nor play. This plugin plays Mixcloud's own streams directly, with no yt-dlp or other helper, so it runs on older servers and modest hardware.
+	EN	Built for Lyrion servers where the official Mixcloud plugin's helper, yt-dlp, can't run (no Python, or one older than 3.10). This plugin plays Mixcloud's own streams directly, with no yt-dlp or other helper, so it runs on older servers and modest hardware.
 
 PLUGIN_MIXCLOUDDIRECT_FOLLOWS_COUNT
 	EN	DJs & stations you follow in Lyrion

@@ -25,7 +25,7 @@ cat > "${REPO_XML:-repo.xml}" <<XML
 	<plugins>
 		<plugin name="MixcloudDirect" version="$version" minTarget="8.0" maxTarget="*">
 			<title lang="EN">Mixcloud Direct</title>
-			<desc lang="EN">Mixcloud for Lyrion servers that can't run the official plugin (built for 9.0 servers that can't upgrade; tested on 8.5, 9.0, 9.1 and 9.2). No login, no yt-dlp. Read-only: browse, search and play; manage your account on mixcloud.com.</desc>
+			<desc lang="EN">Mixcloud with no login and no yt-dlp or Python: plays Mixcloud's streams directly (tested on 8.5, 9.0, 9.1 and 9.2). Read-only: browse, search and play; manage your account on mixcloud.com.</desc>
 			<creator>Ethan Rosch</creator>
 			<category>musicservices</category>
 			<link>https://github.com/$REPO</link>
