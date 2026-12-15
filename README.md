@@ -4,18 +4,23 @@
 
 # Mixcloud Direct for Lyrion
 
-**Mixcloud for Lyrion servers that can't run the official plugin.**
+**Mixcloud for Lyrion, with no login and no helper application.**
 
-Built for a Lyrion 9.0 server that can't be upgraded, for anyone in the same spot.
-Since late 2026 the official Mixcloud plugin needs **Lyrion 9.2 or later** to log in. On
-older servers it can't log in, and it often can't play either, because it needs yt-dlp on the
-server. This plugin plays Mixcloud's own streams directly, with **no login and no helper
-application**, so it works where the official one doesn't.
+Built for a Lyrion 9.0 server that can't be upgraded, for anyone in the same spot. The official
+Mixcloud plugin plays shows through yt-dlp, which needs a recent Python on the server (3.10 or
+later for the version it bundles on Linux), and until its 0.14 release (December 2026) it
+couldn't log in on Lyrion older than 9.2 (0.14 logs in on 9.0, tested). This plugin plays
+Mixcloud's own streams directly from Perl, with **no login, no yt-dlp, no ffmpeg and no
+Python**, so it works on older or minimal servers too. It's an alternative, not a replacement:
+the two install side by side.
 
-| Lyrion / LMS version | Official Mixcloud plugin | Mixcloud Direct |
+| | Official Mixcloud plugin | Mixcloud Direct |
 | --- | --- | --- |
-| 8.x – 9.1 | login fails; playback needs yt-dlp | ✅ tested on 8.5.2, 9.0.0, 9.1.2 |
-| 9.2+ | works | ✅ tested on 9.2.0 |
+| Login | Mixcloud account (on Lyrion < 9.2, needs 0.14+) | none: reads public profiles |
+| Playback | yt-dlp (bundled, or your own) | built in, no helper |
+| Following DJs | on mixcloud.com | on mixcloud.com, or *Follow in Lyrion* (local) |
+
+Mixcloud Direct is tested on Lyrion 8.5.2, 9.0.0, 9.1.2 and 9.2.0.
 
 Tested with Material Skin, LyrionJS and Lyrion's default web UI. Squeezelite players get AAC
 directly; players without AAC are transcoded by Lyrion as usual.
@@ -85,11 +90,12 @@ won't play, its mixcloud.com link.
 
 ## How it works
 
-Three things changed on Mixcloud's side that older Lyrion servers trip over:
+Three things on Mixcloud's side that older Lyrion servers trip over:
 
 1. **Login**: Mixcloud's OAuth endpoint replies with `Content-Encoding: identity`, which Lyrion
    before 9.2 tries to decompress, leaving an empty response
    ([fixed in 9.2](https://github.com/LMS-Community/slimserver/commit/af0afcbe342da3397dfdcf19e733060efca37670)).
+   The official plugin's 0.14 release reworked its login and logs in on 9.0.
 2. **HTTP/1.0**: Mixcloud answers HTTP/1.0 requests, Lyrion's default, with `426 Upgrade Required`.
 3. **User-Agent**: Mixcloud's audio CDN returns `403` for Lyrion's default `iTunes/…` User-Agent.
 
